@@ -240,7 +240,7 @@ def compute_autoais_single_item(item_with_index, task):
         joint_entail = -1
         
         ref = [int(r[1:]) - 1 for r in re.findall(r"\[\d+", sent)]
-        if len(ref) == 0 or any([ref_id >= len(context) for ref_id in ref]):
+        if not ref or any(ref_id < 0 or ref_id >= len(context) for ref_id in ref):
             joint_entail = 0
         else:
             if at_most_citations is not None:

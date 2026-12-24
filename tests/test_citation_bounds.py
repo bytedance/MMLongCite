@@ -36,3 +36,17 @@ class CitationBoundsTest(unittest.TestCase):
         scores, judge = self.score("Answer [3].")
         self.assertEqual(scores, (0, 0, 0))
         judge.assert_not_called()
+
+    def test_zero_is_not_a_reference_to_the_last_source(self):
+        for prediction, task in (("Answer [0].", "2wikimultihopqa"),
+                                 ("Answer [0][1].", "2wikimultihopqa"),
+                                 ("Answer [0].", "2wikimultihopqa-hr-easy")):
+            with self.subTest(prediction=prediction, task=task):
+                scores, judge = self.score(prediction, task=task)
+                self.assertEqual(scores, (0, 0, 0))
+                judge.assert_not_called()
+
+    def test_zero_in_an_empty_context_is_out_of_range(self):
+        scores, judge = self.score("Answer [0].", documents=())
+        self.assertEqual(scores, (0, 0, 0))
+        judge.assert_not_called()
